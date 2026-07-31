@@ -1,0 +1,144 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- FILTER BUTTONS -->
+
+<div class="filters">
+
+    <a href="/home/">All</a>
+
+    <a href="?language=English">English</a>
+
+    <a href="?language=Malayalam">Malayalam</a>
+
+    <a href="?language=Hindi">Hindi</a>
+
+    <a href="?language=Tamil">Tamil</a>
+
+    <a href="?language=Telugu">Telugu</a>
+
+</div>
+
+<!-- SONG CARDS -->
+
+<div class="song-container">
+
+    {% for song in songs %}
+
+    <div class="card"
+         onclick="openPlayer(
+         '{{ song.title }}',
+         '{{ song.singer }}',
+         '{{ song.image.url }}',
+         '{{ song.audio.url }}'
+         )">
+
+        <img src="{{ song.image.url }}">
+
+        <h2>{{ song.title }}</h2>
+
+        <p>{{ song.singer }}</p>
+
+        <!-- FAVORITE BUTTON -->
+
+        <a href="/toggle-favorite/{{ song.id }}/">
+
+            {% if song.liked %}
+                ❤️
+            {% else %}
+                🤍
+            {% endif %}
+
+        </a>
+
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<!-- POPUP PLAYER -->
+
+<div class="player-popup" id="playerPopup">
+
+    <div class="player-box">
+
+        <!-- CLOSE BUTTON -->
+
+        <span class="close-btn"
+              onclick="closePlayer()">
+              ✖
+        </span>
+
+        <!-- SONG IMAGE -->
+
+        <img id="popupImage">
+
+        <!-- SONG TITLE -->
+
+        <h2 id="popupTitle"></h2>
+
+        <!-- SINGER -->
+
+        <p id="popupSinger"></p>
+
+        <!-- HIDDEN AUDIO -->
+
+        <audio id="popupAudio"></audio>
+
+        <!-- PROGRESS BAR -->
+
+        <input type="range"
+               id="progressBar"
+               value="0">
+
+        <!-- TIME -->
+
+        <div class="time-info">
+
+            <span id="currentTime">
+                0:00
+            </span>
+
+            <span id="duration">
+                0:00
+            </span>
+
+        </div>
+
+        <!-- CONTROLS -->
+
+     <div class="controls">
+    <button onclick="prevSong()">⏮</button>
+
+    <button onclick="togglePlay()" id="playBtn">
+        ▶
+    </button>
+
+    <button onclick="nextSong()">⏭</button>
+</div>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+let songs = [
+{% for song in songs %}
+{
+    title: "{{ song.title|escapejs }}",
+    singer: "{{ song.singer|escapejs }}",
+    image: "{{ song.image.url }}",
+    audio: "{{ song.audio.url }}"
+},
+{% endfor %}
+];
+
+</script>
+<script src="{% static 'app/js/player.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,259 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login</title>
+<style>
+
+        .error-msg{
+
+    color:red;
+
+    margin-bottom:20px;
+
+    font-size:15px;
+}
+
+.bottom-link{
+
+    margin-top:25px;
+
+    color:white;
+
+    text-align:center;
+}
+
+.bottom-link a{
+
+    color:#1db954;
+
+    text-decoration:none;
+}
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"animation-direction:reverse";
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#050505;
+        }
+
+        .login-container{
+            width:900px;
+            height:550px;
+            background:#111;
+            border-radius:25px;
+            overflow:hidden;
+            display:flex;
+            box-shadow:0 0 30px rgba(0,0,0,0.6);
+        }
+
+        /* LEFT IMAGE */
+
+        .left-side{
+            width:45%;
+            background:url("{% static 'app/images/sebs-cover.jpg' %}");
+            background-size:cover;
+            background-position:center;
+        }
+
+        /* RIGHT FORM */
+
+        .right-side{
+            width:55%;
+            padding:70px;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            background:#111;
+        }
+
+        .right-side h1{
+            color:#1db954;
+            font-size:55px;
+            margin-bottom:40px;
+        }
+        .title-logo{
+
+            width:260px;
+
+            margin-bottom:40px;
+
+            object-fit:contain;
+}
+        .tagline{
+    color: #92acef;
+    font-size:18px;
+    font-family: "Segoe Script", cursive;
+    margin-top:-25px;
+    margin-bottom:40px;
+}
+
+        input{
+            width:100%;
+            padding:18px;
+            margin-bottom:25px;
+            border:none;
+            border-radius:12px;
+            background:#dfe6f0;
+            font-size:16px;
+        }
+
+        button{
+            width:100%;
+            padding:18px;
+            border:none;
+            border-radius:40px;
+            background:#1db954;
+            color:white;
+            font-size:22px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#18a74a;
+        }
+
+        .error-msg{
+            color:red;
+            margin-bottom:20px;
+            font-size:15px;
+        }
+
+
+</style>
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- IMAGE SIDE -->
+
+        <div class="left-side"></div>
+
+        <!-- FORM SIDE -->
+
+        <div class="right-side">
+
+            <img src="{% static 'app/images/sebs2.jpeg' %}"
+                 class="title-logo">
+            <P class="tagline">
+                Here's to the fools who Dreams
+            </P>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="error-msg">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+<!--            {% if messages %}-->
+
+<!--    {% for message in messages %}-->
+
+<!--        <div class="error-msg">-->
+
+<!--            {{ message }}-->
+
+<!--        </div>-->
+
+<!--    {% endfor %}-->
+
+<!--{% endif %}-->
+
+            {% if messages %}
+
+    {% for message in messages %}
+
+        <script>
+
+            showPopup("{{ message }}");
+
+        </script>
+
+    {% endfor %}
+
+{% endif %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <input type="text"
+                       name="username"
+                       placeholder="Username"
+                       required>
+
+                <input type="password"
+                       name="password"
+                       placeholder="Password"
+                       required>
+
+                <button type="submit">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="bottom-link">
+
+    Don't have an account?
+
+    <a href="/register/">
+
+        Register
+
+    </a>
+
+</div>
+
+        </div>
+
+    </div>
+
+<script>
+
+    function showPopup(message){
+
+        let popup =
+        document.createElement("div");
+
+        popup.innerText = message;
+
+        popup.style.position = "fixed";
+        popup.style.top = "30px";
+        popup.style.right = "30px";
+        popup.style.background = "#ff3b3b";
+        popup.style.color = "white";
+        popup.style.padding = "15px 25px";
+        popup.style.borderRadius = "10px";
+        popup.style.fontSize = "16px";
+        popup.style.zIndex = "9999";
+        popup.style.boxShadow =
+        "0 0 15px rgba(0,0,0,0.5)";
+
+        document.body.appendChild(popup);
+
+        setTimeout(() => {
+
+            popup.remove();
+
+        }, 3000);
+    }
+
+</script>
+
+</body>
+
+</html>

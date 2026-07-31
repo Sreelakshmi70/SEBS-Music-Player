@@ -1,0 +1,24 @@
+{% load static %}
+
+<header>
+
+    <div class="logo-section">
+
+        <img src="{% static 'app/images/sebs.jpg' %}"
+             alt="logo">
+        
+
+    </div>
+
+    <nav>
+
+        <a href="/home/">Home</a>
+
+        <a href="/favorites/">Favorites</a>
+
+        <a href="/add-song/">Add Song</a>
+        <a href="{% url 'logout' %}">Logout</a>
+
+    </nav>
+
+</header>

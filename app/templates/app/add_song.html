@@ -1,0 +1,64 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+
+<h1>Add Song</h1>
+
+<!-- FORM -->
+
+<form method="POST"
+      enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+
+        Add Song
+
+    </button>
+
+</form>
+
+<!-- SONG MANAGEMENT -->
+
+<h1>Manage Songs</h1>
+
+<div class="song-container">
+
+    {% for song in songs %}
+
+    <div class="card">
+
+        <img src="{{ song.image.url }}">
+
+        <h2>{{ song.title }}</h2>
+
+        <p>{{ song.singer }}</p>
+
+        <!-- EDIT -->
+
+        <a href="/edit-song/{{ song.id }}/">
+
+            ✏ Edit
+
+        </a>
+
+        <br>
+
+        <!-- DELETE -->
+
+        <a href="/delete-song/{{ song.id }}/">
+
+            🗑 Delete
+
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
